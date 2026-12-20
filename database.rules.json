@@ -1,0 +1,53 @@
+{
+  "rules": {
+    "ponds": {
+      ".read": "auth != null",
+      "$pondId": {
+        ".write": "auth != null",
+        ".validate": "newData.hasChildren(['name', 'kecamatan', 'commodity', 'area', 'condition', 'latitude', 'longitude', 'createdAt'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+        },
+        "kecamatan": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "village": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "owner": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "commodity": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "condition": {
+          ".validate": "newData.val() === 'baik' || newData.val() === 'perlu_perawatan' || newData.val() === 'tidak_aktif'"
+        },
+        "area": {
+          ".validate": "newData.isNumber() && newData.val() > 0"
+        },
+        "latitude": {
+          ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+        },
+        "longitude": {
+          ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+        },
+        "notes": {
+          ".validate": "newData.isString() && newData.val().length <= 1000"
+        },
+        "createdBy": {
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
